@@ -1,0 +1,20 @@
+<view class="nav"><text wx:for="{{tabs}}" wx:key="*this" class="{{tab===index?'on':''}}" data-i="{{index}}" bindtap="nav">{{item}}</text></view>
+<view wx:if="{{!recipes}}" bindtap="retry">{{busy?'加载中…':'点击重新连接'}}</view>
+<view wx:elif="{{item}}">
+<text bindtap="close">‹ 返回列表</text><view class="title">{{item.name}}</view>
+<view class="row">每份主料 · {{item.minutes}} 分钟<view wx:for="{{item.items}}" wx:for-item="food" wx:key="name">{{food.name}}　{{food.grams}} 克</view></view>
+<view class="row">{{item.steps}}</view>
+<button bindtap="like">{{liked?'取消收藏':'加入收藏'}}</button>
+<view class="row"><picker mode="date" value="{{day}}" data-key="day" bindchange="change">日期　{{day}} ›</picker><picker range="{{meals}}" value="{{si}}" data-key="si" bindchange="change">餐次　{{meals[si]}} ›</picker>份数　{{n}}<slider min="1" max="6" value="{{n}}" data-key="n" bindchange="change" activeColor="#21634d"/></view>
+<button class="primary" bindtap="save" disabled="{{busy}}">加入餐单</button></view>
+<block wx:elif="{{tab<2}}">
+<view class="title">{{tab===0?'今天想吃什么？':'我的收藏'}}</view>
+<input placeholder="搜索菜名、食材或餐次" value="{{q}}" bindinput="search"/>
+<view wx:for="{{rows}}" wx:key="id" class="row" data-i="{{index}}" bindtap="open"><view class="name">{{item.name}}　›</view>{{item.meal}} · {{item.minutes}} 分钟</view>
+<view wx:if="{{!rows.length}}">暂无匹配食谱</view></block>
+<block wx:elif="{{tab===2}}"><view class="title">我的餐单</view>
+<view wx:for="{{plans}}" wx:key="index" class="row">{{item.day}} · {{item.slot}}<view class="name">{{item.name}} × {{item.n}}</view><text data-i="{{index}}" bindtap="remove">移除</text></view>
+<view wx:if="{{!plans.length}}">从食谱详情添加第一餐</view></block>
+<block wx:else><view class="title">采购清单</view>合并餐单中所有日期的主料
+<view wx:for="{{list}}" wx:key="name" class="row">{{item.name}}　{{item.grams}} 克</view><view wx:if="{{!list.length}}">餐单为空</view></block>
+<view class="foot">示例分量仅供备餐参考，调味料另备。请自行核对原料及过敏信息。</view>
