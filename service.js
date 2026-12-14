@@ -7,7 +7,8 @@ module.exports=db=>{
  return function execute(uid,x={}){
   // 用户标识由客户端本地生成：24 至 64 位小写字母、数字或连字符。
   check(typeof uid==='string'&&/^[a-z0-9-]{24,64}$/.test(uid),'请重新打开应用')
-  check(x&&typeof x==='object','请求无效')
+  // 请求体必须是普通对象；数组也满足 typeof === 'object'，必须显式排除（缺陷 D01）。
+  check(x&&typeof x==='object'&&!Array.isArray(x),'请求无效')
   const {op='read',rid,day,slot,n}=x
   check(['read','save','remove','like','unlike'].includes(op),'操作无效')
   if(['save','like','unlike'].includes(op))check(recipes.some(r=>r.id===rid),'食谱不存在')
