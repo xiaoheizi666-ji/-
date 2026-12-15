@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 175
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #285969
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam defaultTextAlignment center
+skinparam monochrome false
+skinparam DefaultFontColor #15394A
+skinparam ClassBackgroundColor #EDF7F4
+skinparam ClassBorderColor #276654
+skinparam PackageBackgroundColor #F7FAFA
+skinparam PackageBorderColor #628793
+skinparam UsecaseBackgroundColor #EAF6EF
+skinparam UsecaseBorderColor #266950
+skinparam StateBackgroundColor #EAF6EF
+skinparam StateBorderColor #266950
+
+left to right direction
+actor "备餐者" as U
+rectangle "食笺" {
+(UC01 浏览食谱) as A
+(UC02 检索食谱) as B
+(UC03 查看详情) as C
+(UC04 收藏食谱) as D
+(UC05 取消收藏) as E
+(UC06 新增餐次) as F
+(UC07 替换安排) as G
+(UC08 查看餐单) as H
+(UC09 移除安排) as I
+(UC10 查看采购) as J
+}
+U -- A
+U -- C
+U -- H
+U -- J
+B ..> A : <<extend>>
+D ..> C : <<extend>>
+E ..> C : <<extend>>
+F ..> C : <<extend>>
+G ..> C : <<extend>>
+I ..> H : <<extend>>
+@enduml

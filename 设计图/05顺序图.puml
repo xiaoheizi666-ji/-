@@ -1,0 +1,52 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 175
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #285969
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam defaultTextAlignment center
+skinparam monochrome false
+skinparam DefaultFontColor #15394A
+skinparam ClassBackgroundColor #EDF7F4
+skinparam ClassBorderColor #276654
+skinparam PackageBackgroundColor #F7FAFA
+skinparam PackageBorderColor #628793
+skinparam UsecaseBackgroundColor #EAF6EF
+skinparam UsecaseBorderColor #266950
+skinparam StateBackgroundColor #EAF6EF
+skinparam StateBorderColor #266950
+
+hide footbox
+actor 备餐者 as U
+boundary 页面 as P
+control 控制器 as C
+control 业务服务 as S
+database SQLite as D
+U -> P : 选择日期、餐次和份数
+opt 同一餐次已有安排
+P -> U : 询问是否替换
+U --> P : 确认或取消
+end
+alt 新增或确认替换
+P -> C : POST /api (save)
+C -> S : execute(uid, x)
+S -> S : 校验编号、日期、餐次和份数
+alt 参数合法
+S -> D : INSERT ... ON CONFLICT UPDATE
+S -> D : 查询收藏、餐单和主料汇总
+D --> S : 数据行
+S --> C : 返回快照
+C --> P : HTTP 200
+P --> U : 展示最新餐单
+else 校验失败
+S --> C : RangeError
+C --> P : HTTP 400
+P --> U : 提示更正
+end
+else 取消
+P --> U : 保留原安排
+end
+@enduml

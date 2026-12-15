@@ -1,0 +1,66 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 175
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #285969
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam defaultTextAlignment center
+skinparam monochrome false
+skinparam DefaultFontColor #15394A
+skinparam ClassBackgroundColor #EDF7F4
+skinparam ClassBorderColor #276654
+skinparam PackageBackgroundColor #F7FAFA
+skinparam PackageBorderColor #628793
+skinparam UsecaseBackgroundColor #EAF6EF
+skinparam UsecaseBorderColor #266950
+skinparam StateBackgroundColor #EAF6EF
+skinparam StateBorderColor #266950
+hide empty members
+package "人机交互" {
+class "微信页面" as MP <<boundary>> {
+ +filter()
+ +save()
+ +send(data)
+}
+class "浏览器页面" as Web <<boundary>> {
+ +render()
+ +send(data)
+}
+}
+package "控制驱动" {
+class "HTTP 控制器" as Ctrl <<control>> {
+ +server(db)
+}
+class "业务服务" as Service <<control>> {
+ +execute(uid, x)
+ -check(ok, msg)
+}
+}
+package "问题域" {
+class "食谱" as R <<entity>>
+class "餐单项" as P <<entity>>
+class "采购行" as L <<derived>>
+P --> R : rid
+L ..> P : 汇总
+}
+package "数据管理" {
+class "初始化器" as Repo {
+ +open(file)
+}
+class "数据库连接" as DB {
+ +prepare(sql)
+ +exec(sql)
+}
+Repo ..> DB : 创建
+}
+MP ..> Ctrl : JSON
+Web ..> Ctrl : JSON
+Ctrl ..> Repo : 启动
+Ctrl ..> Service : 调用
+Service ..> DB : 参数绑定
+Service ..> P : 更新
+Service ..> L : 生成
+@enduml

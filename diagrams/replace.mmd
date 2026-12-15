@@ -1,0 +1,13 @@
+sequenceDiagram
+participant U as 用户
+participant C as 页面
+participant S as 服务
+U->>C: 选择已占用餐次
+C-->>U: 询问是否替换
+alt 用户确认
+U->>C: 确认
+C->>S: save
+S-->>C: 返回新清单
+else 用户取消
+C-->>U: 保留旧安排
+end

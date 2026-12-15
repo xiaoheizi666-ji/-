@@ -1,0 +1,12 @@
+sequenceDiagram
+participant U as 用户
+participant C as 页面
+participant S as 服务
+participant D as 数据库
+U->>C: 选择两份
+C->>S: save
+S->>D: 写入餐单
+S->>D: 合并用量
+D-->>S: 汇总行
+S-->>C: 新快照
+C-->>U: 显示餐单

@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 175
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #285969
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam defaultTextAlignment center
+skinparam monochrome false
+skinparam DefaultFontColor #15394A
+skinparam ClassBackgroundColor #EDF7F4
+skinparam ClassBorderColor #276654
+skinparam PackageBackgroundColor #F7FAFA
+skinparam PackageBorderColor #628793
+skinparam UsecaseBackgroundColor #EAF6EF
+skinparam UsecaseBorderColor #266950
+skinparam StateBackgroundColor #EAF6EF
+skinparam StateBorderColor #266950
+
+package "交互层" {
+package "微信端 mini" as Mini {}
+package "浏览器端 web" as Web {}
+}
+package "本机服务" {
+package "请求控制 server.js" as Ctrl {}
+package "业务规则 service.js" as Svc {}
+package "初始化 repository.js" as Init {}
+}
+package "数据资源" {
+package "node:sqlite" as Db {}
+package "配方 recipes.txt" as Seed {}
+}
+Mini ..> Ctrl : POST /api
+Web ..> Ctrl : HTTP
+Ctrl ..> Svc : execute
+Ctrl ..> Init : 启动时 open
+Init ..> Seed : 读取
+Init ..> Db : 建库
+Svc ..> Db : 查询与更新
+@enduml

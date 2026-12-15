@@ -1,0 +1,25 @@
+测试时间: 2026-12-16
+环境: Windows 11 家庭中文版 / Node.js v22.19.0
+命令: node test.js
+---
+1 初始食谱 PASS
+2 非法份数 PASS
+3 日期校验 PASS
+4 编号餐次操作校验 PASS
+5 收藏去重 PASS
+6 取消收藏 PASS
+7 两份换算 PASS
+8 重复保存 PASS
+9 跨餐合并 PASS
+10 替换扣除旧食材 PASS
+11 不同标识隔离 PASS
+12 删除指定餐次 PASS
+13 跨日与上界 PASS
+14 空标识 PASS
+15 空数组拒绝 PASS
+16 错误和超长报文 PASS
+17 静态入口 PASS
+100 POST read p95(ms) 2.62
+18 模拟小程序搜索 PASS
+19 模拟详情收藏和保存 PASS
+20 模拟移除清空 PASS

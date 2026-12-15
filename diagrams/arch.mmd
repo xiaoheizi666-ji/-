@@ -1,0 +1,7 @@
+flowchart TB
+A[微信小程序] --> C[HTTP 控制器]
+B[浏览器] --> C
+C --> D[业务服务]
+D --> E[SQLite]
+F[初始化模块] --> E
+G[食谱文本] --> F
