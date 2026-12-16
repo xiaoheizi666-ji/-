@@ -1,0 +1,138 @@
+# 食笺 Git 提交记录（截至 2026-12-16）
+# 远程仓库: https://github.com/xiaoheizi666-ji/-.git  (分支 main)
+
+commit 623bdd8
+Author: yan <13178457089@163.com>
+Date:   2026-12-16 10:30
+
+    完善项目说明与运行、测试、远程仓库信息
+
+ README.md | 68 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+
+commit b64521d
+Author: yan <13178457089@163.com>
+Date:   2026-12-15 17:10
+
+    整理需求、设计、测试与项目管理文档及设计图源
+
+ diagrams/algo.mmd                                  |   5 +
+ diagrams/arch.mmd                                  |   7 +
+ diagrams/er.mmd                                    |   4 +
+ diagrams/flow.mmd                                  |   9 +
+ diagrams/instance.mmd                              |   7 +
+ diagrams/obj.mmd                                   |   6 +
+ diagrams/replace.mmd                               |  13 +
+ diagrams/seq.mmd                                   |  12 +
+ diagrams/state.mmd                                 |   5 +
+ diagrams/use.mmd                                   |   6 +
+ diagrams/validation.mmd                            |   8 +
+ ...275\277\347\224\250\345\243\260\346\230\216.md" |  37 +++
+ docs/test-log.txt                                  |  25 ++
+ ...255\224\350\276\251\350\256\262\347\250\277.md" |  31 +++
+ ...256\276\350\256\241\346\212\245\345\221\212.md" | 151 +++++++++++
+ ...265\213\350\257\225\346\212\245\345\221\212.md" |  51 ++++
+ ...210\206\346\236\220\346\212\245\345\221\212.md" | 280 +++++++++++++++++++++
+ ...256\241\347\220\206\346\212\245\345\221\212.md" | 110 ++++++++
+ figures/algo.png                                   | Bin 0 -> 39925 bytes
+ figures/arch.png                                   | Bin 0 -> 39326 bytes
+ figures/book.png                                   | Bin 0 -> 53716 bytes
+ figures/er.png                                     | Bin 0 -> 39626 bytes
+ figures/flow.png                                   | Bin 0 -> 77377 bytes
+ figures/instance.png                               | Bin 0 -> 33875 bytes
+ figures/list.png                                   | Bin 0 -> 30834 bytes
+ figures/obj.png                                    | Bin 0 -> 34811 bytes
+ figures/order.png                                  | Bin 0 -> 33550 bytes
+ figures/replace.png                                | Bin 0 -> 70406 bytes
+ figures/search.png                                 | Bin 0 -> 39980 bytes
+ figures/seq.png                                    | Bin 0 -> 67846 bytes
+ figures/state.png                                  | Bin 0 -> 33960 bytes
+ figures/use.png                                    | Bin 0 -> 60332 bytes
+ figures/validation.png                             | Bin 0 -> 58339 bytes
+ ...1\202\350\257\264\346\230\216\344\271\246.docx" | Bin 0 -> 193208 bytes
+ ...6\241\350\257\264\346\230\216\344\271\246.docx" | Bin 0 -> 188165 bytes
+ ...6\241\350\257\264\346\230\216\344\271\246.docx" | Bin 0 -> 80021 bytes
+ ...0\206\346\236\220\346\212\245\345\221\212.docx" | Bin 0 -> 43688 bytes
+ ...4\200\345\217\221\350\256\241\345\210\222.docx" | Bin 0 -> 41926 bytes
+ ...0\273\347\273\223\346\212\245\345\221\212.docx" | Bin 0 -> 42831 bytes
+ ...6\276\350\256\241\346\226\207\346\241\243.docx" | Bin 0 -> 745563 bytes
+ ...5\277\347\224\250\345\243\260\346\230\216.docx" | Bin 0 -> 39988 bytes
+ .../01\347\261\273\345\233\276.png"                | Bin 0 -> 120526 bytes
+ .../01\347\261\273\345\233\276.puml"               |  59 +++++
+ .../02\345\214\205\345\233\276.png"                | Bin 0 -> 78487 bytes
+ .../02\345\214\205\345\233\276.puml"               |  42 ++++
+ .../03\347\224\250\345\206\265\345\233\276.png"    | Bin 0 -> 155654 bytes
+ .../03\347\224\250\345\206\265\345\233\276.puml"   |  46 ++++
+ .../04\347\212\266\346\200\201\345\233\276.png"    | Bin 0 -> 83373 bytes
+ .../04\347\212\266\346\200\201\345\233\276.puml"   |  36 +++
+ .../05\351\241\272\345\272\217\345\233\276.png"    | Bin 0 -> 147519 bytes
+ .../05\351\241\272\345\272\217\345\233\276.puml"   |  52 ++++
+ .../06OOD\345\233\276.png"                         | Bin 0 -> 164097 bytes
+ .../06OOD\345\233\276.puml"                        |  66 +++++
+ ...3\237\347\254\272\347\255\224\350\276\251.pptx" | Bin 0 -> 338005 bytes
+ 54 files changed, 1068 insertions(+)
+
+commit 01d6093
+Author: yan <13178457089@163.com>
+Date:   2026-12-14 16:50
+
+    补充自动化测试并修复空数组校验缺陷
+
+ service.js |  3 ++-
+ test.js    | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 1 deletion(-)
+
+commit 120f319
+Author: yan <13178457089@163.com>
+Date:   2026-12-11 15:30
+
+    接入微信小程序页面与请求交互
+
+ mini/app.js              |  1 +
+ mini/app.json            |  1 +
+ mini/index.js            | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ mini/index.wxml          | 20 ++++++++++++++++++++
+ mini/index.wxss          |  1 +
+ mini/project.config.json |  1 +
+ 6 files changed, 68 insertions(+)
+
+commit 8363d1e
+Author: yan <13178457089@163.com>
+Date:   2026-12-08 17:05
+
+    添加浏览器端页面：检索、详情、收藏、餐单与采购
+
+ web/app.js     | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ web/index.html |  5 +++++
+ web/style.css  |  1 +
+ 3 files changed, 64 insertions(+)
+
+commit 8e7223b
+Author: yan <13178457089@163.com>
+Date:   2026-12-08 11:20
+
+    实现 HTTP 控制器与静态资源服务
+
+ server.js | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+commit 5cebb70
+Author: yan <13178457089@163.com>
+Date:   2026-12-05 16:40
+
+    实现业务服务：参数校验、收藏、餐单与采购汇总
+
+ service.js | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+commit b5315c9
+Author: yan <13178457089@163.com>
+Date:   2026-12-03 10:15
+
+    初始化项目：添加配方数据、SQLite 初始化与启动脚本
+
+ .gitignore    |  2 ++
+ recipes.txt   | 12 ++++++++++++
+ repository.js | 27 +++++++++++++++++++++++++++
+ start.bat     |  6 ++++++
+ 4 files changed, 47 insertions(+)

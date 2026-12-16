@@ -57,7 +57,7 @@
 ## 版本管理与远程仓库
 
 - 远程仓库：<https://github.com/xiaoheizi666-ji/-.git>（分支 `main`）
-- 完整提交记录：`git log --stat` 输出保存在 `docs/git-log.txt`，开发过程按“数据与初始化 → 业务服务 → 控制器 → 小程序页面 → 自动化测试与缺陷修复 → 文档与图源”分阶段提交。
+- 主要提交记录：`git log --stat` 输出保存在 `docs/git-log.txt`，开发过程按“数据与初始化 → 业务服务 → 控制器 → 小程序页面 → 自动化测试与缺陷修复 → 文档与图源”分阶段提交；完整记录可在仓库中执行 `git log` 查看。
 - `.gitignore` 已排除运行时数据库 `*.db*` 与微信开发者工具私有配置 `project.private.config.json`。
 
 ## 已知限制
